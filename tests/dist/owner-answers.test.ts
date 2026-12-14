@@ -28,7 +28,7 @@ describe('confirmed firm facts', () => {
       'https://www.tiktok.com/@rvl.arch',
     ]));
   });
-  it('never mentions licensing or society membership', () => {
+  it('makes no licensing or membership claims', () => {
     for (const p of ['/en/about/', '/en/lead-architect/', '/ar/about/', '/ar/lead-architect/']) {
       expect(readRaw(p)).not.toMatch(/licen[cs]e|Society of Engineers|ترخيص|جمعية المهندسين/i);
     }
