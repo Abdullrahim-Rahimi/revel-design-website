@@ -1,5 +1,5 @@
 // Business facts. Values listed in `placeholders` are unconfirmed and must be
-// replaced with the owner's answers (see the content questionnaires on Jira PD-7489).
+// replaced with the owner's answers (see docs/content-guide.md).
 // Round 1 answers received 19 Nov 2026.
 export type DeployEnv = 'preview' | 'production';
 
@@ -10,7 +10,7 @@ const env = (penv.DEPLOY_ENV || (penv.VERCEL_ENV === 'production' ? 'production'
 
 export const siteConfig = {
   url: 'https://rvl.design',
-  /** Arabic brand name as given by the owner. The licence name (شركة رفيل لاستشارات الديكور) is not used publicly. */
+  /** Brand names as given by the owner. */
   name: { en: 'Revēl Architecture', ar: 'مكتب رڤيل للتصميم المعماري' },
   shortName: { en: 'Revēl', ar: 'رڤيل' },
   foundingYear: 2020,

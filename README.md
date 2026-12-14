@@ -2,9 +2,8 @@
 
 Bilingual (English / Arabic) static website for Revēl Architecture, Kuwait (`rvl.design`). Built with [Astro](https://astro.build), with SEO and AEO (answer-engine optimisation) built in.
 
-- Design: `docs/superpowers/specs/2026-11-14-revel-starter-website-design.md`
 - Content guide (where each owner answer goes): `docs/content-guide.md`
-- Owner questionnaire and source documents: Jira PD-7489
+- Owner questionnaires and source files are kept outside this repository.
 
 ## Commands
 
@@ -78,7 +77,7 @@ The page loads nothing until the visitor presses play (`preload="none"`), shows 
 - JSON-LD: Organization + ProfessionalService, Person (lead architect), FAQPage (services), CreativeWork (projects) and BreadcrumbList. Unconfirmed contact facts are left out of the structured data rather than published.
 - Answer-first sections: question headings, each followed by a self-contained answer of 40–60 words, plus a visible "last updated" date.
 - `sitemap-index.xml` with language alternates. `robots.txt` explicitly allows search and AI crawlers in production.
-- No `llms.txt` (deliberate; see the client's implementation plan).
+- No `llms.txt` (deliberate).
 
 ## Deploy (Vercel)
 

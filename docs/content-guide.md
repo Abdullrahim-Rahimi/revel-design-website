@@ -1,6 +1,6 @@
 # Content guide: where each questionnaire answer goes
 
-The owner questionnaire (`Revel_Website_Content_Questionnaire.docx`, Jira PD-7489) is numbered by section. This table maps each answer to the file it replaces. Edit **both** `en/` and `ar/` versions.
+The owner questionnaire (`Revel_Website_Content_Questionnaire.docx`) is numbered by section. This table maps each answer to the file it replaces. Edit **both** `en/` and `ar/` versions.
 
 | Questionnaire | File / field |
 |---|---|
