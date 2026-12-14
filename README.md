@@ -12,8 +12,8 @@ Bilingual (English / Arabic) static website for Revēl Architecture, Kuwait (`rv
 |---|---|
 | `npm install` | Install dependencies (Node 20+). |
 | `npm run dev` | Local dev server at http://localhost:4321 |
-| `npm run build` | **Preview** build into `dist/`. Every page is `noindex`, `robots.txt` blocks crawlers, and placeholders are outlined. |
-| `npm run build:prod` | **Production** build. Indexable; fails if any placeholder content remains. |
+| `npm run build` | **Preview** build into `dist/`, then the placeholder check. Every page is `noindex`, `robots.txt` blocks crawlers, and placeholders are outlined. On Vercel's production deployments (`VERCEL_ENV=production`) the same command makes a production build and fails if placeholder content remains. |
+| `npm run build:prod` | **Production** build anywhere. Indexable; fails if any placeholder content remains. |
 | `npm test` | Unit tests (i18n, structured data, content parity). |
 | `npm run test:dist` | Tests against the built HTML (run `npm run build` first). Also builds both modes into `dist-preview/` and `dist-prod/`. |
 | `npm run check` | TypeScript / Astro type check. |
@@ -47,9 +47,9 @@ src/assets/           images (placeholders in src/assets/placeholders/)
 Placeholder content is marked in two ways:
 
 - Content files have `placeholder: true` in their frontmatter. Set it to `false` once the owner's text is in.
-- A page or service whose text is confirmed but whose image is still stock sets `imagePlaceholder: true` (pages and services collections). Remove it once a real photo is in.
+- A page or service whose text is confirmed but whose image is still stock sets `imagePlaceholder: true` (pages and services collections). Remove it once a real photo is in. A service can also have no `image` at all; it is then shown as text only (towers and commercial, until a matching project exists).
 - Contact details are listed in `siteConfig.placeholders` (`src/site.config.ts`). Remove each field name once its real value is in.
-- Arabic copy counts as unreviewed until `siteConfig.arabicApproved` is set to `true`, after a native Arabic reader has approved it.
+- Arabic copy counts as unreviewed until `siteConfig.arabicApproved` is set to `true`, after a native Arabic reader has approved it. At launch (14 Dec 2026) the Arabic pages went live before that review, so `siteConfig.publishArabicBeforeReview` is `true`; set `arabicApproved` once the owner has reviewed them.
 
 `node scripts/check-placeholders.mjs` lists everything still outstanding, page by page. `npm run build:prod` refuses to finish until the list is empty.
 
@@ -80,12 +80,14 @@ The page loads nothing until the visitor presses play (`preload="none"`), shows 
 - `sitemap-index.xml` with language alternates. `robots.txt` explicitly allows search and AI crawlers in production.
 - No `llms.txt` (deliberate; see the client's implementation plan).
 
-## Deploy (Cloudflare Pages)
+## Deploy (Vercel)
 
-1. Push the repository to GitHub or GitLab and connect it in Cloudflare Pages.
-2. Build command: `npm run build:prod`. Output directory: `dist`. Environment variable: `DEPLOY_ENV=production`.
-3. For a private review link, create a second Pages project (or a preview branch) with the build command `npm run build` and no `DEPLOY_ENV`. It is `noindex` and blocks crawlers.
-4. At launch, point the `rvl.design` DNS to Cloudflare Pages, and turn on **Cloudflare Web Analytics** (cookie-free, so no cookie banner is needed) in the Pages dashboard.
+The site is live at https://rvl.design (launched 14 Dec 2026).
+
+1. This repository (`Abdullrahim-Rahimi/revel-design-website`, private) is connected to the Vercel project `revel-design-website` in the firm's **REVEL** team, which owns the `rvl.design` and `www.rvl.design` domains. Every merge to `main` is a production deployment to `rvl.design`; every pull request gets a preview deployment (behind Vercel login). The earlier public repository `revel-arch-website` and its Vercel project are retired.
+2. Build command: `npm run build` (the default). Production deployments build as production automatically (`VERCEL_ENV=production`) and fail, leaving the last good version live, if placeholder content remains. Pull request previews stay `noindex`. Setting `DEPLOY_ENV` in Vercel overrides this.
+3. `www.rvl.design` redirects to `https://rvl.design` (set in the Vercel domain settings and again in `vercel.json`).
+4. DNS stays at Bluehost: the `rvl.design` A record points to Vercel (`216.198.79.1`) and `www` is a CNAME to `rvl.design`. Email is Google Workspace: never change the MX, SPF, DKIM or DMARC records, and don't move the nameservers without copying them first.
 5. After launch, submit the sitemap in Google Search Console and Bing Webmaster Tools, and create or verify the Google Business Profile with the same name, address and phone number as `src/site.config.ts`.
 
 ## Reserved URLs (future phases)

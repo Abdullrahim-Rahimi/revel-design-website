@@ -1,7 +1,6 @@
 ---
 placeholder: false
-imagePlaceholder: true
-updated: "2026-12-10"
+updated: "2026-12-14"
 title: "About Revēl"
 heading: "About Revēl Architecture"
 description: "Revēl Architecture, founded in Kuwait in 2020, designs villas, chalets, commercial buildings and interiors shaped around how people live and work."
@@ -28,6 +27,6 @@ principles:
     text: "Spatial logic, circulation, proportion and structure come before decoration."
   - title: "Drawings built for execution"
     text: "Highly coordinated drawings delivered for mistake-free execution."
-image: "../../../assets/placeholders/ph-08.jpg"
-imageAlt: "Placeholder image: architectural model in the studio"
+image: "../../../assets/projects/villa-mada/04-pool-courtyard.jpg"
+imageAlt: "Render of the pool courtyard at Villa Mada, a Revēl design: arched black-framed windows around a shaded pool"
 ---

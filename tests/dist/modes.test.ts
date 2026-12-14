@@ -77,12 +77,16 @@ describe('production build', () => {
   it('emits no llms.txt', () => {
     expect(existsSync(join(PROD, 'llms.txt'))).toBe(false);
   });
-  it('fails the placeholder check while placeholders remain, naming pages and fields', () => {
+  it('passes the placeholder check: nothing unconfirmed is published', () => {
     const r = check(PROD, 'production');
-    expect(r.status).toBe(1);
-    const out = r.stdout + r.stderr;
-    expect(out).toContain('/ar/');
-    expect(out).toContain('map');
-    expect(out).toContain('arabic-unreviewed');
+    expect(r.stdout + r.stderr).toContain('no placeholder content found');
+    expect(r.status).toBe(0);
+  });
+  it('shows no preview badge and no unreviewed marker', () => {
+    for (const p of ['/en/', '/ar/', '/ar/services/']) {
+      const root = load(p, PROD);
+      expect(root.querySelector('.ph-badge')).toBeNull();
+      expect(root.querySelector('[data-placeholder]')).toBeNull();
+    }
   });
 });

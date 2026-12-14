@@ -24,7 +24,7 @@ export interface Props {
   isHome?: boolean;
 }
 const { lang, title, description, path, ogImage, jsonLd = [], breadcrumbs, isHome = false } = Astro.props;
-const unreviewedArabic = lang === 'ar' && !siteConfig.arabicApproved;
+const unreviewedArabic = lang === 'ar' && !siteConfig.arabicApproved && !siteConfig.publishArabicBeforeReview;
 const abs = (p: string) => new URL(localizedPath(lang, p), siteConfig.url).href;
 const allLd: object[] = [
   organizationLd(lang),

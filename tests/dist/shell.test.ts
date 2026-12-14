@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { load, readRaw, ldOf } from './helpers';
+import { siteConfig } from '../../src/site.config';
 
 const PREFILL = {
   en: "Hello Revēl Architecture team, I'd like to discuss my project with you.",
@@ -78,9 +79,12 @@ describe('root page /', () => {
   });
 });
 
-describe('Arabic pages before approval', () => {
-  it('mark main as unreviewed Arabic', () => {
-    expect(load('/ar/').querySelector('main')?.getAttribute('data-placeholder')).toBe('arabic-unreviewed');
+describe('Arabic pages before the owner\'s review', () => {
+  // Launch decision (14 Dec 2026): Arabic goes live before review; the flag keeps that explicit.
+  it('are published without the unreviewed marker while publishArabicBeforeReview is set', () => {
+    expect(siteConfig.arabicApproved).toBe(false);
+    expect(siteConfig.publishArabicBeforeReview).toBe(true);
+    expect(load('/ar/').querySelector('main')?.getAttribute('data-placeholder')).toBeUndefined();
     expect(load('/en/').querySelector('main')?.getAttribute('data-placeholder')).toBeUndefined();
   });
 });

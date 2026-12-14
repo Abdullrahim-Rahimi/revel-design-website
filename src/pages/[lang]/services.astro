@@ -50,12 +50,12 @@ const latest = new Date(Math.max(d.updated.getTime(), ...services.map((s) => s.d
     {services.map((s, i) => {
       const { Content } = rendered[i];
       return (
-        <section class="service" id={slugOf(s.id)} data-service>
-          <div class="service-media">
+        <section class={s.data.image ? 'service' : 'service text-only'} id={slugOf(s.id)} data-service>
+          {s.data.image && <div class="service-media">
             <Ph as="div" when={s.data.imagePlaceholder ?? s.data.placeholder} class="media">
               <Picture src={s.data.image} alt={s.data.imageAlt ?? s.data.title} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 52rem) 40vw, 100vw" loading="lazy" />
             </Ph>
-          </div>
+          </div>}
           <div class="service-body">
             <h2>{s.data.title}</h2>
             <p class="lead">{s.data.summary}</p>
@@ -86,6 +86,8 @@ const latest = new Date(Math.max(d.updated.getTime(), ...services.map((s) => s.d
   .service { display: grid; gap: var(--space-l); padding-block: var(--space-xl); border-block-start: 1px solid var(--line); scroll-margin-block-start: 5rem; }
   @media (min-width: 52rem) {
     .service { grid-template-columns: 2fr 3fr; }
+    .service.text-only { grid-template-columns: minmax(0, 1fr); }
+    .service.text-only .service-body { max-inline-size: 48rem; }
     .service-media { position: sticky; inset-block-start: 6rem; align-self: start; }
   }
   .media { aspect-ratio: 4 / 3; overflow: hidden; }

@@ -1,5 +1,5 @@
 ---
-placeholder: true
+placeholder: false
 updated: "2026-12-10"
 title: "خدماتنا"
 heading: "العمارة والتصميم الداخلي والإشراف"
