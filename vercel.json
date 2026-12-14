@@ -3,13 +3,12 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.rvl.design" }],
-      "destination": "https://rvl.design/$1",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "revel-arch-website.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.rvl.design"
+        }
+      ],
       "destination": "https://rvl.design/$1",
       "permanent": true
     }

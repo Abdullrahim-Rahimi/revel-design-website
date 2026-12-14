@@ -84,9 +84,9 @@ The page loads nothing until the visitor presses play (`preload="none"`), shows 
 
 The site is live at https://rvl.design (launched 14 Dec 2026).
 
-1. The GitHub repository is connected to a Vercel project. Every merge to `main` is a production deployment to `rvl.design`; every pull request gets a preview deployment.
+1. This repository (`Abdullrahim-Rahimi/revel-design-website`, private) is connected to the Vercel project `revel-design-website` in the firm's **REVEL** team, which owns the `rvl.design` and `www.rvl.design` domains. Every merge to `main` is a production deployment to `rvl.design`; every pull request gets a preview deployment (behind Vercel login). The earlier public repository `revel-arch-website` and its Vercel project are retired.
 2. Build command: `npm run build` (the default). Production deployments build as production automatically (`VERCEL_ENV=production`) and fail, leaving the last good version live, if placeholder content remains. Pull request previews stay `noindex`. Setting `DEPLOY_ENV` in Vercel overrides this.
-3. `vercel.json` redirects `www.rvl.design` and `revel-arch-website.vercel.app` to `https://rvl.design`.
+3. `www.rvl.design` redirects to `https://rvl.design` (set in the Vercel domain settings and again in `vercel.json`).
 4. DNS stays at Bluehost: the `rvl.design` A record points to Vercel (`216.198.79.1`) and `www` is a CNAME to `rvl.design`. Email is Google Workspace: never change the MX, SPF, DKIM or DMARC records, and don't move the nameservers without copying them first.
 5. After launch, submit the sitemap in Google Search Console and Bing Webmaster Tools, and create or verify the Google Business Profile with the same name, address and phone number as `src/site.config.ts`.
 
