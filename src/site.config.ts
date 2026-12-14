@@ -3,7 +3,10 @@
 // Round 1 answers received 19 Nov 2026.
 export type DeployEnv = 'preview' | 'production';
 
-const env = (typeof process !== 'undefined' ? process.env.DEPLOY_ENV : undefined) as string | undefined;
+// DEPLOY_ENV wins when set. Otherwise Vercel's production deployments (VERCEL_ENV=production,
+// i.e. the main branch served at rvl.design) build as production; everything else is preview.
+const penv = typeof process !== 'undefined' ? process.env : {};
+const env = (penv.DEPLOY_ENV || (penv.VERCEL_ENV === 'production' ? 'production' : undefined)) as string | undefined;
 
 export const siteConfig = {
   url: 'https://rvl.design',
@@ -31,7 +34,8 @@ export const siteConfig = {
       country: 'الكويت',
     },
   },
-  /** Approximate until the owner sends the Google Maps pin (placeholder fields 'geo' and 'map'). */
+  /** Approximate until the owner sends the Google Maps pin (round-3 Q4.1), so 'geo' stays a placeholder and is
+   *  left out of the structured data. The directions link searches for the building by name. */
   geo: { lat: 29.3759, lng: 47.9774 },
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Alnahda+Real+Estate+Company+Building+Al-Mirqab+Kuwait',
   hours: { days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '16:00' },
@@ -50,9 +54,12 @@ export const siteConfig = {
     alumniOf: 'Virginia Tech',
   },
   /** Field names still awaiting the owner's confirmation. */
-  placeholders: ['geo', 'map'] as string[],
+  placeholders: ['geo'] as string[],
   /** Set true once a native Arabic reader has approved all Arabic copy. */
   arabicApproved: false,
+  /** Launch decision (14 Dec 2026): the Arabic pages go live before the owner's review (round-3 Q5.1).
+   *  Hiding them from search would not hide them from visitors, who reach them through the language switch. */
+  publishArabicBeforeReview: true,
   deployEnv: (env === 'production' ? 'production' : 'preview') as DeployEnv,
 };
 

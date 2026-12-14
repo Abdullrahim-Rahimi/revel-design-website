@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-placeholders.mjs",
     "build:prod": "cross-env DEPLOY_ENV=production astro build && cross-env DEPLOY_ENV=production node scripts/check-placeholders.mjs",
     "preview": "astro preview",
     "check": "astro check",

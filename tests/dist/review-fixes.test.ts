@@ -1,23 +1,28 @@
 import { describe, it, expect } from 'vitest';
-import { load } from './helpers';
+import { load, ldOf } from './helpers';
 import { formatHours } from '../../src/lib/hours';
 import { siteConfig } from '../../src/site.config';
 
 describe.each(['en', 'ar'] as const)('review fixes (%s)', (lang) => {
-  it('marks the services page intro and process as placeholder while the page entry is', () => {
+  // Launch (14 Dec 2026): the intro and process are published; the owner can still edit them (round-3 Q2.5).
+  it('publishes the services page intro and process without placeholder marks', () => {
     const root = load(`/${lang}/services/`);
-    expect(root.querySelector('.page-head .lead')?.getAttribute('data-placeholder')).toBeDefined();
-    expect(root.querySelector('.process-block')?.closest('[data-placeholder]') ?? root.querySelector('.process-block[data-placeholder], .process-block [data-placeholder]')).not.toBeNull();
+    expect(root.querySelector('.page-head .lead')?.getAttribute('data-placeholder')).toBeUndefined();
+    expect(root.querySelectorAll('.process li')).toHaveLength(5);
+    expect(root.querySelector('.process-block')?.closest('[data-placeholder]')).toBeNull();
   });
 
   it('shows opening hours generated from the same config as the structured data', () => {
     expect(load(`/${lang}/contact/`).querySelector('[data-hours]')!.text.trim()).toBe(formatHours(lang, siteConfig.hours));
   });
 
-  it('marks the map link and coordinates as placeholders', () => {
+  it('links to a Maps search for the building, and leaves the unconfirmed coordinates out', () => {
     const root = load(`/${lang}/contact/`);
-    expect(root.querySelector('[data-placeholder=map] a[href^="https://www.google.com/maps/"], a[data-placeholder=map]')).not.toBeNull();
-    expect(root.querySelector('[data-placeholder=geo]')).not.toBeNull();
+    const link = root.querySelector('main a[href^="https://www.google.com/maps/search/"]')!;
+    expect(link.getAttribute('href')).toContain('Alnahda+Real+Estate+Company+Building');
+    expect(root.querySelector('main [data-placeholder]')).toBeNull();
+    const org = ldOf(root).find((o) => ([] as string[]).concat(o['@type']).includes('Organization'));
+    expect(org?.geo).toBeUndefined();
   });
 
   it('gives the language switch an accessible name that matches its visible text', () => {

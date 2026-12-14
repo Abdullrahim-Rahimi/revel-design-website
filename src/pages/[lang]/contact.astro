@@ -47,7 +47,6 @@ const addr = siteConfig.address[lang];
           <dd>
             <address><Ph when={isPlaceholder('address')} name="address">{[addr.street, addr.area, `${addr.locality} ${addr.postalCode}`, addr.country].join(lang === 'ar' ? '، ' : ', ')}</Ph></address>
             <Ph when={isPlaceholder('map')} name="map"><a href={siteConfig.mapsUrl} target="_blank" rel="noopener">{t(lang, 'contact.directions')} <span class="flip" aria-hidden="true">→</span></a></Ph>
-            {isPlaceholder('geo') && <span data-placeholder="geo" hidden></span>}
           </dd>
         </div>
         <div>

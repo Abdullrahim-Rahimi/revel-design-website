@@ -50,7 +50,7 @@ describe.each(['en', 'ar'] as const)('confirmed content in %s', (lang) => {
     for (const p of ['/about/', '/lead-architect/']) {
       const main = load(`/${lang}${p}`).querySelector('main')!;
       const own = main.querySelectorAll('[data-placeholder]').filter((e) => e.getAttribute('data-placeholder') !== 'arabic-unreviewed');
-      expect(own.map((e) => e.getAttribute('data-placeholder'))).toEqual(p === '/about/' ? ['content'] : []); // about: stock photo only
+      expect(own.map((e) => e.getAttribute('data-placeholder'))).toEqual([]);
       expect(main.text).not.toMatch(/\[[^\]]*\]/);
     }
   });
@@ -142,11 +142,8 @@ describe('round 2: projects', () => {
 
 describe.each(['en', 'ar'] as const)('round 2: services in %s', (lang) => {
   const root = load(`/${lang}/services/`);
-  it('only the stock images and the unconfirmed process remain placeholders', () => {
-    for (const s of root.querySelectorAll('section[data-service]')) {
-      for (const p of s.querySelectorAll('[data-placeholder]').filter((e) => e.getAttribute('data-placeholder') !== 'arabic-unreviewed'))
-        expect(p.classList.contains('media')).toBe(true);
-    }
+  it('has no placeholders left', () => {
+    expect(root.querySelector('main')!.querySelectorAll('[data-placeholder]')).toHaveLength(0);
     expect(root.querySelector('main')!.text).not.toMatch(/\[[^\]]*\]/);
   });
   it('makes no permit or licensing claims the owner has not confirmed', () => {
@@ -182,8 +179,19 @@ describe.each(['en', 'ar'] as const)('renders instead of stand-in images in %s',
       expect(img.getAttribute('alt')!.length).toBeGreaterThan(40);
     }
   });
-  it('keeps stand-ins for towers and commercial, which have no matching project yet', () => {
+  it('shows towers and commercial as text only, since no matching project exists yet', () => {
     const root = load(`/${lang}/services/`);
-    for (const id of ['towers', 'commercial']) expect(root.querySelector(`#${id} .media`)!.getAttribute('data-placeholder')).toBe('content');
+    for (const id of ['towers', 'commercial']) {
+      const s = root.querySelector(`#${id}`)!;
+      expect(s.classList.contains('text-only')).toBe(true);
+      expect(s.querySelector('img, .service-media')).toBeNull();
+    }
+  });
+  it('shows a Villa Mada render on the about page instead of the stock photo', () => {
+    const media = load(`/${lang}/about/`).querySelector('.wide-media')!;
+    expect(media.getAttribute('data-placeholder')).toBeUndefined();
+    const img = media.querySelector('img')!;
+    expect(name(img)).toBe('04-pool-courtyard');
+    expect(img.getAttribute('alt')).toMatch(lang === 'en' ? /Villa Mada/ : /فيلا مدى/);
   });
 });

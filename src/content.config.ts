@@ -26,7 +26,8 @@ const services = defineCollection({
       forWho: z.string(),
       deliverables: z.array(z.string()).min(1),
       faq: z.array(qa).min(2).max(4),
-      image: image(),
+      /** Optional: a service without a matching project is shown as text only. */
+      image: image().optional(),
       /** Describes the image; defaults to the service title (fine for stand-in images only). */
       imageAlt: z.string().optional(),
       /** The image is stock while the text is confirmed. Defaults to `placeholder`. */

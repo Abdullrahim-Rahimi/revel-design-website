@@ -1,5 +1,5 @@
 ---
-placeholder: true
+placeholder: false
 updated: "2026-12-10"
 title: "Services"
 heading: "Architecture, interiors and supervision"

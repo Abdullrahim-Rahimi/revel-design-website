@@ -1,11 +1,12 @@
 // Scans a build for placeholder content (elements carrying data-placeholder).
-// DEPLOY_ENV=production → exits 1 if anything remains; otherwise prints a warning and exits 0.
+// Production (DEPLOY_ENV=production, or VERCEL_ENV=production when DEPLOY_ENV is unset) → exits 1 if anything
+// remains; otherwise prints a warning and exits 0.
 // Usage: node scripts/check-placeholders.mjs [distDir]
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const dir = process.argv[2] ?? 'dist';
-const production = process.env.DEPLOY_ENV === 'production';
+const production = (process.env.DEPLOY_ENV || (process.env.VERCEL_ENV === 'production' ? 'production' : '')) === 'production';
 
 if (!existsSync(dir)) {
   console.error(`check-placeholders: ${dir} does not exist; build first.`);
