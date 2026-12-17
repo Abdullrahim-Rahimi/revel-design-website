@@ -13,7 +13,7 @@ const qa = z.object({ q: z.string(), a: z.string() });
 const answerSection = z.object({ question: z.string(), answer: z.string() });
 
 // Round 2 (10 Dec 2026): chalets are folded into villas, towers added, interiors are residential
-// (commercial interiors sit under commercial), supervision is for Revēl's own projects only.
+// (commercial interiors sit under commercial), supervision is for Revēl Architecture's own projects only.
 export const SERVICE_IDS = ['villas', 'towers', 'commercial', 'interiors', 'supervision'] as const;
 
 const services = defineCollection({

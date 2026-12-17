@@ -15,7 +15,7 @@ faq:
     a: "Ideally during the architectural design, so walls, openings, lighting and services are placed with the interiors in mind. Starting early avoids costly changes on site and gives a more coherent home, where the architecture and the interiors feel like one design."
 order: 4
 image: "../../../assets/projects/seavana-chalet/04-living-room.jpg"
-imageAlt: "Render of the living room at Seavana Chalet, an interior designed by Revēl: low cream sofas, a large rug and a ring-shaped pendant light"
+imageAlt: "Render of the living room at Seavana Chalet, an interior designed by Revēl Architecture: low cream sofas, a large rug and a ring-shaped pendant light"
 ---
 
 The best interiors begin before the walls go up. We carry the architecture inside with the same attention to how each room is used from morning to night, so that light, privacy and movement work together in every space.
