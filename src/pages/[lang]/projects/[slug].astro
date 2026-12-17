@@ -169,7 +169,7 @@ const num = (n: number) => new Intl.NumberFormat(lang === 'ar' ? 'ar-KW-u-nu-lat
     .chapter > * { grid-column: 1 / -1; }
     .chapter > p, .chapter > .frames.portrait { grid-column: 2; }
   }
-  .quote { margin: 0 0 var(--space-l); padding-inline-start: var(--space-m); border-inline-start: 2px solid var(--accent); font-size: var(--step-1); }
+  .quote { margin: 0 0 var(--space-l); padding-inline-start: var(--space-m); border-inline-start: 1px solid var(--text); font-size: var(--step-1); }
   .gallery { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
   .g-item { aspect-ratio: 3 / 2; overflow: hidden; }
   .g-item :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }

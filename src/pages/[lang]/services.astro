@@ -82,7 +82,7 @@ const latest = new Date(Math.max(d.updated.getTime(), ...services.map((s) => s.d
   .service-index a:hover { border-color: var(--accent-text); }
   .process-block { padding-block: var(--space-l); border-block-start: 1px solid var(--line); }
   .process { list-style: none; margin: var(--space-m) 0 0; padding: 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-  .process .num { display: block; color: var(--accent-text); font-size: var(--step--1); letter-spacing: 0.15em; margin-block-end: var(--space-xs); }
+  .process .num { display: block; color: var(--muted); font-size: var(--step--1); letter-spacing: 0.15em; margin-block-end: var(--space-xs); }
   .service { display: grid; gap: var(--space-l); padding-block: var(--space-xl); border-block-start: 1px solid var(--line); scroll-margin-block-start: 5rem; }
   @media (min-width: 52rem) {
     .service { grid-template-columns: 2fr 3fr; }

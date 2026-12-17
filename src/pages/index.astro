@@ -1,7 +1,7 @@
 ---
 // Root: sends visitors to their language. Works without JavaScript via the two links.
-import '@fontsource/lato/300.css';
-import '@fontsource/lato/400.css';
+import '@fontsource/figtree/300.css';
+import '@fontsource/figtree/400.css';
 import '@fontsource/ibm-plex-sans-arabic/400.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
@@ -13,7 +13,7 @@ const abs = (p: string) => new URL(p, siteConfig.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1d1e25" />
+    <meta name="theme-color" content="#F7EEE6" />
     <title>Revēl Architecture · رڤيل للتصميم المعماري</title>
     <meta name="description" content="Revēl Architecture, Kuwait. Choose English or Arabic. رڤيل للتصميم المعماري، الكويت. اختر اللغة." />
     <meta name="robots" content={siteConfig.deployEnv === 'preview' ? 'noindex,nofollow' : 'noindex,follow'} />
