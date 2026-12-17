@@ -10,7 +10,8 @@ const env = (penv.DEPLOY_ENV || (penv.VERCEL_ENV === 'production' ? 'production'
 
 export const siteConfig = {
   url: 'https://rvl.design',
-  /** Brand names as given by the owner. In English, always the full "Revēl Architecture", never "Revēl" alone. */
+  /** Brand names as given by the owner. In English, always the full "Revēl Architecture", never "Revēl" alone.
+   *  In Arabic page text, always "رڤيل للتصميم المعماري"; this full form is the site name only. */
   name: { en: 'Revēl Architecture', ar: 'مكتب رڤيل للتصميم المعماري' },
   foundingYear: 2020,
   /** No separate office line was given; the WhatsApp number doubles as the phone number. */

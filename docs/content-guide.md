@@ -2,7 +2,7 @@
 
 The owner questionnaire (`Revel_Website_Content_Questionnaire.docx`) is numbered by section. This table maps each answer to the file it replaces. Edit **both** `en/` and `ar/` versions.
 
-**Naming:** in English, always write the full name **Revēl Architecture**, with the line over the second e. Never use "Revēl" on its own, not even after the first mention.
+**Naming:** in English, always write the full name **Revēl Architecture**, with the line over the second e. Never use "Revēl" on its own, not even after the first mention. In Arabic, running text always says **رڤيل للتصميم المعماري** (verbs feminine: تأسّست، صمّمت، تقدّم), never رڤيل or مكتب رڤيل alone. The full **مكتب رڤيل للتصميم المعماري** stays only as the site name (tab titles, footer, structured data) and the About heading.
 
 | Questionnaire | File / field |
 |---|---|
