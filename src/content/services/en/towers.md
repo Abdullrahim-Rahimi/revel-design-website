@@ -12,8 +12,8 @@ deliverables:
   - "Drainage plans"
   - "3D facade renders"
 faq:
-  - q: "Does Revēl design residential and commercial towers?"
-    a: "Yes. Alongside villas, chalets and commercial buildings, Revēl provides architectural design for residential and commercial towers. Each design starts with how the building will be used, by residents, tenants or visitors, and is delivered as a coordinated drawing set with 3D renders."
+  - q: "Does Revēl Architecture design residential and commercial towers?"
+    a: "Yes. Alongside villas, chalets and commercial buildings, Revēl Architecture provides architectural design for residential and commercial towers. Each design starts with how the building will be used, by residents, tenants or visitors, and is delivered as a coordinated drawing set with 3D renders."
   - q: "How do you coordinate the drawings for a tower?"
     a: "Our drawings are prepared in BIM (Building Information Modelling), which lets the architectural, structural and services information be checked together in one model. Clashes are found and solved on screen rather than on site, which reduces costly rework during construction and protects the design."
 order: 2

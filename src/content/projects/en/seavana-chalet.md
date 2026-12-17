@@ -47,7 +47,7 @@ video:
   width: 720
   height: 1280
   duration: 21.4
-  description: "A short film of the chalet: a kayak on the shore, the facade, the chalet seen from the beach, the pool and an aerial view of the coast. It ends with the Revēl logo and two lines in Arabic: “Design your life’s experience” and “Book your consultation now”."
+  description: "A short film of the chalet: a kayak on the shore, the facade, the chalet seen from the beach, the pool and an aerial view of the coast. It ends with the Revēl Architecture logo and two lines in Arabic: “Design your life’s experience” and “Book your consultation now”."
 featured: true
 order: 3
 ---
