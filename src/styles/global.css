@@ -1,20 +1,30 @@
 /* Revēl Architecture: global styles.
    Layout uses logical properties only so the Arabic (RTL) version mirrors correctly. */
 
+/* Colours follow the Revēl brand guidelines (draft, 17 Dec 2026):
+   beige leads, ink carries the text, teal marks the bar, links and one button, red is for the main heading.
+   Contrast on beige: ink 11.6, muted 5.5, teal 5.9, red 4.2 (headings of 24px and up only). */
 :root {
-  --bg: #1d1e25;          /* logo charcoal */
-  --surface: #25262e;
-  --surface-2: #2d2e37;
-  --line: #3a3b46;
-  --text: #ecebe7;
-  --muted: #a8a8b0;       /* 6.9:1 on --bg */
-  --brand-grey: #8a8a8f;  /* logo strokes; decorative only */
-  --accent: #006859;      /* logo macron green (new logo, Nov 2026); fills with light text */
-  --accent-strong: #007a69;
-  --accent-text: #6cc3a6; /* readable green on --bg */
-  --on-accent: #ffffff;
+  --beige: #F7EEE6;
+  --ink: #243237;
+  --teal: #006859;
+  --red: #C14B43;
+  --white: #FFFFFF;
 
-  --font-latin: 'Lato', system-ui, sans-serif;
+  --bg: var(--beige);
+  --surface: #eae3dc;     /* ink 6% on beige: image frames while loading */
+  --surface-2: #e6dfd8;
+  --line: #cdc8c3;        /* ink 20% on beige: thin rules */
+  --text: var(--ink);
+  --muted: #596163;       /* ink 75% on beige, 5.5:1 */
+  --brand-grey: #222222;  /* logo letters */
+  --accent: #006859;      /* brand teal: the logo bar, links, one solid button */
+  --accent-strong: #005549;
+  --accent-text: var(--teal);
+  --on-accent: var(--white);
+  --heading: var(--red);
+
+  --font-latin: 'Figtree', system-ui, sans-serif; /* free stand-in for Azo Sans, as the guide allows */
   --font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
   --font: var(--font-latin);
 
@@ -35,7 +45,7 @@
   --max: 76rem;
   --radius: 2px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 :root:lang(ar) {
@@ -56,13 +66,17 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: var(--step-0);
-  font-weight: 400;
-  line-height: 1.65;
+  font-weight: 300;       /* body text is Light */
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-:lang(ar) body, body:lang(ar) { line-height: 1.85; }
+:lang(ar) body, body:lang(ar) { line-height: 1.8; }
+
+/* Captions and labels are Regular; Light is too thin at small sizes. */
+:where(.eyebrow, .site-nav, .lang-switch, .menu-toggle, .btn, .site-footer, .breadcrumbs, .last-updated,
+  small, figcaption, dt, label, button, .meta, .num, .current) { font-weight: 400; }
 
 img, svg, video { display: block; max-inline-size: 100%; block-size: auto; }
 /* <picture> adds no box of its own, so an <img> inside a fixed-ratio frame can fill it with object-fit. */
@@ -70,15 +84,18 @@ picture { display: contents; }
 
 h1, h2, h3, h4 {
   margin: 0 0 var(--space-s);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.15;
   letter-spacing: 0.005em;
   text-wrap: balance;
 }
 :lang(ar) :is(h1, h2, h3, h4) { line-height: 1.4; font-weight: 400; letter-spacing: 0; }
-h1 { font-size: var(--step-4); }
+/* The main heading is red; Latin is italic, Arabic is never slanted. */
+h1 { font-size: var(--step-4); color: var(--heading); font-style: italic; }
+:lang(ar) h1 { font-style: normal; }
 h2 { font-size: var(--step-3); }
-h3 { font-size: var(--step-1); font-weight: 400; }
+h3 { font-size: var(--step-1); font-weight: 500; }
+:lang(ar) h3 { font-weight: 500; }
 
 p { margin: 0 0 var(--space-s); max-inline-size: 68ch; text-wrap: pretty; }
 
@@ -230,17 +247,20 @@ bdi[dir='ltr'] { unicode-bidi: isolate; }
 }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-strong); color: var(--on-accent); }
-.btn-ghost { border: 1px solid var(--line); color: var(--text); }
-.btn-ghost:hover { border-color: var(--accent-text); color: var(--text); }
+.btn-ghost { border: 1px solid var(--text); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent-text); color: var(--accent-text); }
 .btn svg { inline-size: 1.15rem; block-size: 1.15rem; flex: none; }
 
+/* Ink, not teal: the page's one teal button is its main call to action. */
 .whatsapp-sticky {
   position: fixed;
   inset-block-end: var(--space-s);
   inset-inline-end: var(--space-s);
   z-index: 60;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  box-shadow: 0 8px 24px rgb(36 50 55 / 0.22);
 }
+.whatsapp-sticky.btn-primary { background: var(--ink); }
+.whatsapp-sticky.btn-primary:hover { background: var(--accent); }
 @media (min-width: 52rem) {
   .whatsapp-sticky .label { display: none; }
   .whatsapp-sticky { padding: 0.9rem; }
@@ -296,7 +316,7 @@ html[data-env='preview'] .ph-badge {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1d1e25;
+  color: var(--ink);
   background: #e0b04a;
   border-radius: 999px;
   pointer-events: none;
