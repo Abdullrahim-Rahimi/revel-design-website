@@ -149,7 +149,7 @@ describe.each(['en', 'ar'] as const)('round 2: services in %s', (lang) => {
   it('makes no permit or licensing claims the owner has not confirmed', () => {
     expect(readRaw(`/${lang}/services/`)).not.toMatch(/licen[cs]|Municipality|permit|ترخيص|رخصة|بلدية/i);
   });
-  it('offers supervision for Revēl\'s own projects only', () => {
+  it('offers supervision for Revēl Architecture\'s own projects only', () => {
     expect(root.querySelector('#supervision')!.text).toMatch(lang === 'en' ? /only projects we have designed/ : /فقط على المشاريع التي صمّمناها/);
   });
 });

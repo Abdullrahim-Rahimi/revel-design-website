@@ -2,6 +2,8 @@
 
 The owner questionnaire (`Revel_Website_Content_Questionnaire.docx`) is numbered by section. This table maps each answer to the file it replaces. Edit **both** `en/` and `ar/` versions.
 
+**Naming:** in English, always write the full name **Revēl Architecture**, with the line over the second e. Never use "Revēl" on its own, not even after the first mention.
+
 | Questionnaire | File / field |
 |---|---|
 | 1.1 Firm name EN/AR | `src/site.config.ts` → `name`, `legalName`; Arabic also in `src/i18n/ui.ts` (`whatsapp.prefill`) |
@@ -21,7 +23,7 @@ The owner questionnaire (`Revel_Website_Content_Questionnaire.docx`) is numbered
 | 2.6 Expertise | `pages/*/lead-architect.md` → `knowsAbout` |
 | 2.7 LinkedIn | `src/lib/seo.ts` → `personLd` `sameAs` (pass it in from `lead-architect.astro`) |
 | 2.8 Portrait | done (round 1): `src/assets/owner/husain-almousawi.jpg`, replacing the `src/assets/placeholders/portrait.jpg` reference in `pages/*/lead-architect.md` → `image` |
-| 3.1 Services list | `src/content/services/{en,ar}/*.md` (add or remove files in both languages; update `SERVICE_IDS` in `src/content.config.ts`). Round 2: `villas` (incl. chalets), `towers`, `commercial` (incl. commercial interiors), `interiors` (residential), `supervision` (Revēl's own projects only) |
+| 3.1 Services list | `src/content/services/{en,ar}/*.md` (add or remove files in both languages; update `SERVICE_IDS` in `src/content.config.ts`). Round 2: `villas` (incl. chalets), `towers`, `commercial` (incl. commercial interiors), `interiors` (residential), `supervision` (Revēl Architecture's own projects only) |
 | 3.2–3.3 Deliverables, timing | `services/*/<id>.md` → `deliverables`, body, FAQ |
 | 3.4 Process | `pages/*/services.md` → `process` |
 | 3.5 Prices | `services/*/<id>.md` → body or a new FAQ entry |

@@ -14,7 +14,7 @@ faq:
   - q: "How do you design a building for commercial use?"
     a: "We start with the use, not the facade: who will rent or visit the building, what floor areas and layouts they need, and what the owner needs it to earn. The design then balances usable area, access, circulation and services, so the building works for its users and its owner at once."
   - q: "Do you design commercial interiors?"
-    a: "Yes. Alongside commercial buildings, Revēl designs commercial interiors, where proportion, circulation and usability matter as much as aesthetics. Interior projects are delivered with 3D interior renders and detailed drawings. Revēl has completed 6 commercial projects, ranging from commercial buildings to commercial interiors."
+    a: "Yes. Alongside commercial buildings, Revēl Architecture designs commercial interiors, where proportion, circulation and usability matter as much as aesthetics. Interior projects are delivered with 3D interior renders and detailed drawings. We have completed 6 commercial projects, ranging from commercial buildings to commercial interiors."
 order: 3
 ---
 
