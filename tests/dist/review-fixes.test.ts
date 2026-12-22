@@ -4,7 +4,7 @@ import { formatHours } from '../../src/lib/hours';
 import { siteConfig } from '../../src/site.config';
 
 describe.each(['en', 'ar'] as const)('review fixes (%s)', (lang) => {
-  // Launch (14 Dec 2026): the intro and process are published; the owner can still edit them (round-3 Q2.5).
+  // Launch (14 Dec 2026): the intro and process are published. Round 3 (Q2.5): the process is the owner's own.
   it('publishes the services page intro and process without placeholder marks', () => {
     const root = load(`/${lang}/services/`);
     expect(root.querySelector('.page-head .lead')?.getAttribute('data-placeholder')).toBeUndefined();
@@ -16,13 +16,13 @@ describe.each(['en', 'ar'] as const)('review fixes (%s)', (lang) => {
     expect(load(`/${lang}/contact/`).querySelector('[data-hours]')!.text.trim()).toBe(formatHours(lang, siteConfig.hours));
   });
 
-  it('links to a Maps search for the building, and leaves the unconfirmed coordinates out', () => {
+  // Round 3 (Q4.1): the owner sent the office pin, so the link opens it and the coordinates are published.
+  it('links to the owner\'s Maps pin and publishes its coordinates', () => {
     const root = load(`/${lang}/contact/`);
-    const link = root.querySelector('main a[href^="https://www.google.com/maps/search/"]')!;
-    expect(link.getAttribute('href')).toContain('Alnahda+Real+Estate+Company+Building');
+    expect(root.querySelector(`main a[href="${siteConfig.mapsUrl}"]`)).not.toBeNull();
     expect(root.querySelector('main [data-placeholder]')).toBeNull();
     const org = ldOf(root).find((o) => ([] as string[]).concat(o['@type']).includes('Organization'));
-    expect(org?.geo).toBeUndefined();
+    expect(org?.geo).toEqual({ '@type': 'GeoCoordinates', latitude: 29.373811, longitude: 47.989785 });
   });
 
   it('gives the language switch an accessible name that matches its visible text', () => {

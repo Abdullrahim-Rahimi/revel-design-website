@@ -1,6 +1,6 @@
 ---
 placeholder: false
-updated: "2026-11-19"
+updated: "2026-12-22"
 title: "Husain Almousawi, Founder & Principal Architect"
 heading: "Husain Almousawi"
 personName: "Husain Almousawi"
@@ -10,6 +10,8 @@ intro: "Husain has over eight years of experience designing residential and comm
 sections:
   - question: "Who is the lead architect at Revēl Architecture?"
     answer: "Husain Almousawi is the founder and principal architect of Revēl Architecture, which he established in Kuwait in 2020. He has over eight years of experience designing residential and commercial buildings across Kuwait, from private villas and chalets to commercial buildings and interiors."
+  - question: "How does Husain start a new project?"
+    answer: "At the first meeting, Husain and the team ask a set of questions that help them understand how the client lives and what their days look like. They combine what they learn with their analysis of the site to develop a few schematic layouts and conceptual sketches, which they then discuss with the client."
   - question: "What qualifications does Husain hold?"
     answer: "Husain holds a Bachelor of Architecture from Virginia Tech (2015), with minors in Landscape Architecture and Industrial Design, and a Master of Science in Civil Engineering from Virginia Tech (2018). The combination of architectural design and engineering shapes the technical rigour of Revēl Architecture's drawings."
   - question: "How does Husain make sure a design is built as drawn?"

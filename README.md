@@ -69,7 +69,7 @@ ffmpeg -ss <seconds> -i "<original>.mp4" -frames:v 1 -vf format=yuv420p -q:v 2 s
 
 The page loads nothing until the visitor presses play (`preload="none"`), shows the poster frame until then, and describes the film in text and in structured data (`VideoObject`).
 
-`node scripts/make-placeholder-images.mjs` regenerates the placeholder images, and `node scripts/make-og.mjs` regenerates the default social-sharing image (`public/og-default.jpg`). Replace the logo recreation in `src/components/Logo.astro` with the owner's vector logo once it is supplied.
+`node scripts/make-placeholder-images.mjs` regenerates the placeholder images, and `node scripts/make-og.mjs` regenerates the default social-sharing image (`public/og-default.jpg`). The logo in `src/components/Logo.astro` and in `make-og.mjs` uses the paths from the owner's vector file; keep the two in step.
 
 ## SEO / AEO built in
 

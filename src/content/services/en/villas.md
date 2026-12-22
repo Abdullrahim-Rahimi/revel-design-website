@@ -1,6 +1,6 @@
 ---
 placeholder: false
-updated: "2026-12-11"
+updated: "2026-12-22"
 title: "Villa and chalet design"
 description: "Bespoke villa and chalet design in Kuwait, planned around how your family lives, with coordinated drawings and 3D renders."
 summary: "Private homes and chalets designed from the inside out, around the routines, privacy and hospitality of the family who will live in them."
@@ -18,6 +18,8 @@ faq:
     a: "Architectural design typically takes 6 to 12 months, from the first conversation to the complete drawing set. Within that range, the time depends mainly on the size of the house and on how quickly design decisions are made along the way."
   - q: "Do you design chalets as well as villas?"
     a: "Yes. Chalets and coastal homes are designed with the same approach as our villas: we start with how the family will use the house, at weekends and with guests, and shape the layout, privacy and views around it. Revēl Architecture has designed in coastal areas including Sabah Al-Ahmad Sea City (Khairan)."
+  - q: "Can you design a villa to a specific budget?"
+    a: "Yes. We agree the budget with you at the first meeting, then use it to set a target maximum built-up area, the floor heights and the structural system. The design is developed within those limits, so that the cost of construction does not exceed the budget you set."
 order: 1
 image: "../../../assets/projects/the-veil/01-street.jpg"
 imageAlt: "Render of The Veil Villa in Al-Mutlaa, designed by Revēl Architecture: pale stone volumes, a perforated screen wall and steel car shades"

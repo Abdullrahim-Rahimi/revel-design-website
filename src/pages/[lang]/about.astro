@@ -34,7 +34,7 @@ const crumbs = [{ name: t(lang, 'nav.home'), path: '/' }, { name: t(lang, 'nav.a
     )}
 
     {d.sections.map((s, i) => (
-      <AnswerSection id={anchorId(s.question, i)} question={s.question} answer={s.answer} placeholder={d.placeholder} />
+      <AnswerSection id={anchorId(s.question, i)} question={s.question} answer={s.answer} link={s.link} placeholder={d.placeholder} />
     ))}
 
     {d.principles.length > 0 && (

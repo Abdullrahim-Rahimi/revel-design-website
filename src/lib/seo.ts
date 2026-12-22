@@ -10,6 +10,12 @@ export const PERSON_ID = 'https://rvl.design/#lead-architect';
 
 const has = (cfg: SiteConfig, field: string) => !cfg.placeholders.includes(field);
 
+/** Kuwait and the other GCC countries. */
+const AREA_SERVED: Record<Lang, string[]> = {
+  en: ['Kuwait', 'Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Bahrain', 'Oman'],
+  ar: ['الكويت', 'السعودية', 'الإمارات العربية المتحدة', 'قطر', 'البحرين', 'عُمان'],
+};
+
 export function organizationLd(lang: Lang, cfg: SiteConfig = siteConfig): Record<string, any> {
   const addr = cfg.address[lang];
   const o: Record<string, any> = {
@@ -32,7 +38,8 @@ export function organizationLd(lang: Lang, cfg: SiteConfig = siteConfig): Record
       addressCountry: 'KW',
       ...(has(cfg, 'address') ? { streetAddress: `${addr.street}, ${addr.area}`, postalCode: addr.postalCode } : {}),
     },
-    areaServed: { '@type': 'Country', name: lang === 'ar' ? 'الكويت' : 'Kuwait' },
+    // Kuwait first; the owner confirmed work across the GCC (round 3, Q2.9).
+    areaServed: AREA_SERVED[lang].map((name) => ({ '@type': 'Country', name })),
     knowsLanguage: ['en', 'ar'],
     sameAs: cfg.sameAs,
     founder: { '@id': PERSON_ID },
