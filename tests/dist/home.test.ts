@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { load } from './helpers';
 
-const SERVICES = ['villas', 'towers', 'commercial', 'interiors', 'supervision'];
+const SERVICES = ['villas', 'towers', 'commercial', 'interiors', 'project-management', 'supervision'];
 
 describe.each(['en', 'ar'] as const)('home /%s/', (lang) => {
   const root = load(`/${lang}/`);

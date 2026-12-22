@@ -14,7 +14,7 @@ describe.each(['en', 'ar'] as const)('contact /%s/contact/', (lang) => {
   it('shows the office address, hours and a directions link', () => {
     expect(main.querySelector('address')).not.toBeNull();
     expect(main.querySelector('[data-hours]')).not.toBeNull();
-    expect(main.querySelector('a[href^="https://www.google.com/maps/"]')).not.toBeNull();
+    expect(main.querySelector('a[href="https://maps.app.goo.gl/tLD61jBpgSDGbMau5"]')).not.toBeNull();
   });
 
   it('links to Instagram', () => {

@@ -43,7 +43,7 @@ const ld = personLd(lang, { knowsAbout: d.knowsAbout, image: portraitUrl, descri
     </div>
 
     {d.sections.map((s, i) => (
-      <AnswerSection id={anchorId(s.question, i)} question={s.question} answer={s.answer} placeholder={d.placeholder} />
+      <AnswerSection id={anchorId(s.question, i)} question={s.question} answer={s.answer} link={s.link} placeholder={d.placeholder} />
     ))}
 
     {d.knowsAbout.length > 0 && (

@@ -1,6 +1,6 @@
 ---
 placeholder: false
-updated: "2026-12-11"
+updated: "2026-12-22"
 title: "شاليه سيڤانا"
 description: "شاليه بحري معاصر في مدينة صباح الأحمد البحرية، صُمّم ملاذاً لعطلات نهاية الأسبوع تجتمع فيه العائلة وتستريح على البحر."
 type: "chalet"
@@ -13,6 +13,8 @@ status: "under-construction"
 services:
   - "villas"
   - "interiors"
+  - "project-management"
+  - "supervision"
 cover: "../../../assets/projects/seavana-chalet/01-street-corner.jpg"
 coverAlt: "تصوّر لشاليه سيڤانا من زاوية الشارع: كتل بيضاء متدرّجة وزعانف خشبية وشرفات خلف شجرة كبيرة"
 story:

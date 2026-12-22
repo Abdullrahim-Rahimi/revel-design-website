@@ -20,7 +20,9 @@ const services = await getServices(lang);
 const rendered = await Promise.all(services.map((s) => render(s)));
 const d = page.data;
 const crumbs = [{ name: t(lang, 'nav.home'), path: '/' }, { name: t(lang, 'nav.services'), path: '/services/' }];
-const allFaq = services.flatMap((s) => s.data.faq);
+/** Questions that apply to every service (permits, drawings, where we work), answered once at the end. */
+const working = d.sections.map((x) => ({ q: x.question, a: x.answer }));
+const allFaq = [...services.flatMap((s) => s.data.faq), ...working];
 const latest = new Date(Math.max(d.updated.getTime(), ...services.map((s) => s.data.updated.getTime())));
 ---
 <BaseLayout lang={lang} title={d.title} description={d.description} path="/services/" breadcrumbs={crumbs} jsonLd={[faqLd(allFaq)]}>
@@ -71,6 +73,13 @@ const latest = new Date(Math.max(d.updated.getTime(), ...services.map((s) => s.d
         </section>
       );
     })}
+
+    {working.length > 0 && (
+      <section class="working" id="working-with-us" data-working>
+        <h2>{t(lang, 'services.working')}</h2>
+        <Faq items={working} placeholder={d.placeholder} />
+      </section>
+    )}
   </div>
 </BaseLayout>
 
@@ -97,4 +106,6 @@ const latest = new Date(Math.max(d.updated.getTime(), ...services.map((s) => s.d
   .deliverables { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; }
   .deliverables li::marker { color: var(--accent-text); }
   .cta { margin-block-start: var(--space-m); }
+  .working { padding-block: var(--space-xl); border-block-start: 1px solid var(--line); }
+  @media (min-width: 52rem) { .working { max-inline-size: 48rem; } }
 </style>

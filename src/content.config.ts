@@ -10,11 +10,18 @@ const base = {
 };
 
 const qa = z.object({ q: z.string(), a: z.string() });
-const answerSection = z.object({ question: z.string(), answer: z.string() });
+const answerSection = z.object({
+  question: z.string(),
+  answer: z.string(),
+  /** An outside source for the answer, such as a recording of an interview. Opens in a new tab. */
+  link: z.object({ href: z.string().url(), label: z.string() }).optional(),
+});
 
-// Round 2 (10 Dec 2026): chalets are folded into villas, towers added, interiors are residential
-// (commercial interiors sit under commercial), supervision is for Revēl Architecture's own projects only.
-export const SERVICE_IDS = ['villas', 'towers', 'commercial', 'interiors', 'supervision'] as const;
+// Round 2 (10 Dec 2026): chalets are folded into villas, towers added, interiors are residential,
+// supervision is for Revēl Architecture's own projects only.
+// Round 3 (21 Dec 2026): full-scope project management is a service of its own, separate from supervision;
+// commercial interiors are not offered for now and must not be mentioned as a service.
+export const SERVICE_IDS = ['villas', 'towers', 'commercial', 'interiors', 'project-management', 'supervision'] as const;
 
 const services = defineCollection({
   loader: glob({ pattern: '{en,ar}/*.md', base: './src/content/services' }),

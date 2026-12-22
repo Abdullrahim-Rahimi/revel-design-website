@@ -1,6 +1,6 @@
 ---
 placeholder: false
-updated: "2026-12-11"
+updated: "2026-12-22"
 title: "Villa Mada"
 description: "A compact villa in Al-Mutlaa with the feel of a holiday home: smooth white walls, a stone-clad entrance arch and a pool courtyard at the centre of the plan."
 type: "villa"
@@ -23,7 +23,8 @@ story:
     images:
       - src: "../../../assets/projects/villa-mada/03-passage.jpg"
         alt: "Render of a panelled passage leading to a full-height arched window, with the pool and another arch beyond"
-  - images:
+  - text: "Arched, black-framed windows open the surrounding rooms onto the pool courtyard. The daily living area mirrors the arches, giving the home a cohesive feel."
+    images:
       - src: "../../../assets/projects/villa-mada/04-pool-courtyard.jpg"
         alt: "Render of the pool courtyard, overlooked by arched black-framed windows"
       - src: "../../../assets/projects/villa-mada/05-living-room.jpg"

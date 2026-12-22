@@ -34,10 +34,9 @@ export const siteConfig = {
       country: 'الكويت',
     },
   },
-  /** Approximate until the owner sends the Google Maps pin (round-3 Q4.1), so 'geo' stays a placeholder and is
-   *  left out of the structured data. The directions link searches for the building by name. */
-  geo: { lat: 29.3759, lng: 47.9774 },
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Alnahda+Real+Estate+Company+Building+Al-Mirqab+Kuwait',
+  /** The office pin the owner sent (round-3 Q4.1); the link opens Google Maps at these coordinates. */
+  geo: { lat: 29.373811, lng: 47.989785 },
+  mapsUrl: 'https://maps.app.goo.gl/tLD61jBpgSDGbMau5',
   hours: { days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '16:00' },
   /** Promised reply time for enquiries, in hours. */
   replyHours: 3,
@@ -54,11 +53,11 @@ export const siteConfig = {
     alumniOf: 'Virginia Tech',
   },
   /** Field names still awaiting the owner's confirmation. */
-  placeholders: ['geo'] as string[],
+  placeholders: [] as string[],
   /** Set true once a native Arabic reader has approved all Arabic copy. */
   arabicApproved: false,
-  /** Launch decision (14 Dec 2026): the Arabic pages go live before the owner's review (round-3 Q5.1).
-   *  Hiding them from search would not hide them from visitors, who reach them through the language switch. */
+  /** Launch decision (14 Dec 2026): the Arabic pages go live before the owner's review. Round 3 (Q5.1): the owner
+   *  reviews them as he goes and keeps them as they are for now. */
   publishArabicBeforeReview: true,
   deployEnv: (env === 'production' ? 'production' : 'preview') as DeployEnv,
 };

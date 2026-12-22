@@ -1,7 +1,7 @@
 ---
 placeholder: false
-updated: "2026-12-11"
-title: "Light Yard V.2"
+updated: "2026-12-22"
+title: "Lightyard V.2"
 description: "A family villa in South Abdullah Al-Mubarak where arches lead from the street to a screened open-air courtyard, bringing daylight and greenery inside."
 type: "villa"
 location: "South Abdullah Al-Mubarak"
@@ -13,7 +13,7 @@ status: "designed"
 services:
   - "villas"
 cover: "../../../assets/projects/light-yard/01-street.jpg"
-coverAlt: "Render of Light Yard V.2 from the street: pale volumes, a row of arched windows, planted terraces and shaded parking"
+coverAlt: "Render of Lightyard V.2 from the street: pale volumes, a row of arched windows, planted terraces and shaded parking"
 story:
   - images:
       - src: "../../../assets/projects/light-yard/02-entrance.jpg"
@@ -38,4 +38,4 @@ story:
 order: 6
 ---
 
-At Light Yard V.2, the arches of the street facade hint at what lies inside. The same form reappears in the entrance hall, where a full-height arched window frames the courtyard tree and offers a first glimpse of the garden. Set within the villa and screened from the street, the open-air courtyard brings daylight and views of greenery to both levels. This balance of openness and privacy extends to the layout, with reception and dining rooms for gatherings and private living spaces set apart for everyday use.
+At Lightyard V.2, the arches of the street facade hint at what lies inside. The same form reappears in the entrance hall, where a full-height arched window frames the courtyard tree and offers a first glimpse of the garden. Set within the villa and screened from the street, the open-air courtyard brings daylight and views of greenery to both levels. This balance of openness and privacy extends to the layout, with reception and dining rooms for gatherings and private living spaces set apart for everyday use.

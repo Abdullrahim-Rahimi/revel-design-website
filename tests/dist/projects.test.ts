@@ -68,7 +68,7 @@ describe.each(['en', 'ar'] as const)('no render labels in %s', (lang) => {
 const STORIES: Record<string, { cover: string; chapters: [number, string[]][] }> = {
   'seavana-chalet': { cover: '01-street-corner', chapters: [[0, ['02-front']], [1, ['03-pool', '04-living-room']], [1, ['05-kitchen-dining', '06-dining']], [1, ['07-family-room']], [1, ['08-balcony', '09-side-entrance']]] },
   'villa-alto': { cover: '01-street', chapters: [[0, ['02-carport', '03-facade']], [1, ['05-reception', '06-reception-entrance']], [1, ['10-barbecue-terrace']], [1, ['07-dining']], [1, ['08-detail-table', '09-detail-sofa']], [0, ['11-plan-living', '12-plan-bedrooms']]] },
-  'villa-mada': { cover: '01-street', chapters: [[1, ['02-entrance-arch']], [1, ['03-passage']], [0, ['04-pool-courtyard', '05-living-room']], [1, []]] },
+  'villa-mada': { cover: '01-street', chapters: [[1, ['02-entrance-arch']], [1, ['03-passage']], [1, ['04-pool-courtyard', '05-living-room']], [1, []]] },
   'light-yard': { cover: '01-street', chapters: [[0, ['02-entrance']], [1, ['03-carport-door']], [1, ['04-hall']], [1, ['05-living-room']], [1, ['06-courtyard']], [1, []]] },
 };
 /** /_astro/01-street.O57wzUvz_Z1abc.jpg → 01-street */

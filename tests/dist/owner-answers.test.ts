@@ -146,8 +146,9 @@ describe.each(['en', 'ar'] as const)('round 2: services in %s', (lang) => {
     expect(root.querySelector('main')!.querySelectorAll('[data-placeholder]')).toHaveLength(0);
     expect(root.querySelector('main')!.text).not.toMatch(/\[[^\]]*\]/);
   });
-  it('makes no permit or licensing claims the owner has not confirmed', () => {
-    expect(readRaw(`/${lang}/services/`)).not.toMatch(/licen[cs]|Municipality|permit|ترخيص|رخصة|بلدية/i);
+  // Round 3 (Q2.3) confirmed how permits are handled; the firm's licensing is still never mentioned.
+  it('makes no licensing claims', () => {
+    expect(readRaw(`/${lang}/services/`)).not.toMatch(/licen[cs]|Society of Engineers|مرخّص|مرخص|رخصة مزاولة|ترخيص المكتب|جمعية المهندسين/i);
   });
   it('offers supervision for Revēl Architecture\'s own projects only', () => {
     expect(root.querySelector('#supervision')!.text).toMatch(lang === 'en' ? /only projects we have designed/ : /فقط على المشاريع التي صمّمناها/);

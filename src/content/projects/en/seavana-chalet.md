@@ -1,6 +1,6 @@
 ---
 placeholder: false
-updated: "2026-12-11"
+updated: "2026-12-22"
 title: "Seavana Chalet"
 description: "A contemporary seaside chalet in Sabah Al-Ahmad Sea City, designed as a weekend retreat where a family can reconnect, unwind and gather by the sea."
 type: "chalet"
@@ -13,6 +13,8 @@ status: "under-construction"
 services:
   - "villas"
   - "interiors"
+  - "project-management"
+  - "supervision"
 cover: "../../../assets/projects/seavana-chalet/01-street-corner.jpg"
 coverAlt: "Render of Seavana Chalet from the street corner: white stacked volumes, timber fins and balconies behind a large tree"
 story:
